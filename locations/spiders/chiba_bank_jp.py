@@ -17,6 +17,9 @@ class ChibaBankJPSpider(MapionSpider):
     website_template = "https://sasp.mapion.co.jp/b/chibabank/info/{}/"
 
     def post_process_item(self, item: Feature, data: dict, response: Response) -> Iterable[Feature]:
+        # Branches that work from another branch's office, e.g. "…（柏西口支店内）"
+        if "支店内" in data.get("full_address", ""):
+            return
 
         item["name"] = "千葉銀行"
         item["branch"] = data.get("name")
