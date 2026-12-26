@@ -6,7 +6,7 @@ from locations.structured_data_spider import StructuredDataSpider
 
 
 class NineRoundSpider(SitemapSpider, StructuredDataSpider):
-    name = "9round"
+    name = "nine_round"
     item_attributes = {"brand": "9Round", "brand_wikidata": "Q120122534"}
     sitemap_urls = ["https://www.9round.com/robots.txt", "https://www.9round.ca/robots.txt"]
     sitemap_rules = [(r"/locations/[a-z]{2}/[^/]+/[^/]+$", "parse_sd")]
