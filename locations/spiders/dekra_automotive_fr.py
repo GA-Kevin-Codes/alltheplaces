@@ -23,5 +23,6 @@ class DekraAutomotiveFRSpider(SitemapSpider, StructuredDataSpider):
         enseigne, _, branch = item.pop("name").removeprefix("Centre contrôle technique ").partition(" ")
         item.update(self.BRANDS[enseigne])
         item["branch"] = branch.removesuffix(item["postcode"] or "").strip()
+        item["website"] = item["website"].split("?")[0]
         apply_category(Categories.VEHICLE_INSPECTION, item)
         yield item
