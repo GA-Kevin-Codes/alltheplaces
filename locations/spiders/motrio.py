@@ -42,7 +42,7 @@ class MotrioSpider(Spider):
             yield self.make_request(data["number"] + 1, data["size"])
 
     def repair_website(self, website: str) -> str | None:
-        if any(keyword in website for keyword in ["maps.", "bing.com", "google", "|", "@"]):
+        if any(keyword in website for keyword in ["maps.", "bing.com", "google", "facebook", "|", "@"]):
             return None
 
         if website.lower().startswith("http://"):
